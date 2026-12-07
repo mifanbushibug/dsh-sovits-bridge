@@ -1,6 +1,6 @@
 {
   "name": "dsh-sovits-bridge",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "本地朗读桥：把 DSH 会话里的回复，交给本机 GPT-SoVITS 的 api_v2 念出来（可换音色、可换参考音频）",
   "keywords": [
     "dsh",
@@ -36,7 +36,8 @@
     "CHANGELOG.md"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.1 <0.2.3-0"
   },
   "publishConfig": {
     "access": "public",

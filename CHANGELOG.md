@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.1.2 — 2026-12-07
+
+跟着 DSH 0.2.2-rc.5 复检了一轮，**代码零改动**，只把元数据和文档补齐。
+
+### 兼容性复检（跑在 DSH 0.2.2-rc.5 上）
+
+- 宿主版本从 `0.2.2-rc.3` 走到 `0.2.2-rc.5`（`app.asar` 2026-11-18）。
+- 四处契约仍在、签名没变：`ctx.webServer.register({ kind: 'prefix', path, handler })`、
+  `ctx.sessions.get/list`、`ctx.sessionTitle.get`、
+  网页半边的 `ctx.slots.inject(key, () => ctx.slots.register({ name, id, key, order, label }, C))`。
+- 三个 slot 仍在：`sidebar.panellist`（`kind: 'list'` / `scope: 'root'`）、
+  `main`（按 `entry.options.key` 认 key）、`conversation.chat.assistant-actions`（`kind: 'list'` / `scope: 'session'`）。
+- 活体实测：`GET /dsh-sovits-bridge/state` → 200 且返回完整 state；随便编的路径 → 404；`/` → 401。
+- `selftest.mjs` 68/68、`clienttest.mjs` 全过、`node --check` 三个文件干净（Node 24）。
+
+### 增强
+
+- `package.json` 增加 `engines.dsh: ">=0.2.2-rc.1 <0.2.3-0"`：宿主在装之前就能判断这插件适不适合当前版本，
+  不用等加载失败。
+- README 兼容性表补上 0.2.2-rc.5 的实测行，rc.3 那行留作历史。
+
 ## 0.1.1 — 2026-11-16
 
 跟 DSH 0.2.2-rc.3 对齐，顺手把攒在本地没发出去的两件事一起发了。
