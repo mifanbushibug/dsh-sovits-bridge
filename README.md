@@ -108,14 +108,15 @@ v2ProPlus 在 16 系/部分 Turing 卡上开半精度，引擎会认认真真吐
 
 | DSH | 结果 |
 | --- | --- |
-| **0.2.2-rc.5**（当前） | 0.1.2 实测通过：`GET /dsh-sovits-bridge/state` → 200、`selftest` 68/68、`clienttest` 全过、四个宿主服务与三个 slot 全部在位 |
+| **0.3.0-rc.2**（当前） | 0.1.3 契约复检通过：`webServer` / `sessions` / `sessionTitle` / `timer` 四个宿主服务与三个 slot 全部在位、`selftest` 68/68、`clienttest` 全过、`node --check` 干净（完整重启后再做活体 `/state` 验证） |
+| 0.2.2-rc.5 | 0.1.2 实测通过：`GET /dsh-sovits-bridge/state` → 200、`selftest` 68/68、`clienttest` 全过、四个宿主服务与三个 slot 全部在位 |
 | 0.2.2-rc.3 | 0.1.1 实测通过：`GET /dsh-sovits-bridge/state` → 200、`selftest` 68/68、`clienttest` 全过 |
 | 0.2.x 更早的版本 | 0.1.0 起一直可用，用到的契约没变过 |
 
-`package.json` 里的 `engines.dsh` 写的是 `>=0.2.2-rc.1 <0.2.3-0`，宿主可以直接据此判断兼容性。
+`package.json` 里的 `engines.dsh` 写的是 `>=0.2.2-rc.1 <0.4.0-0`，宿主可以直接据此判断兼容性。
 
 插件只依赖四个宿主服务（`webServer` / `sessions` / `sessionTitle` / `timer`）和三个 slot
-（`sidebar.panellist`、`main`、`conversation.chat.assistant-actions`），这些都是 DSH 0.2.x 的稳定契约，
+（`sidebar.panellist`、`main`、`conversation.chat.assistant-actions`），这些在 DSH 0.2.x 和 0.3 中仍然保留，
 所以 DSH 升级一般只需要重新跑一遍自测、换个版本号，不用动代码。
 
 ## 自测

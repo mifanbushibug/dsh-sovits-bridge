@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.3 — 2026-12-15
+
+适配 DSH 0.3.0-rc.2。
+
+### 兼容性复检（DSH 0.3.0-rc.2）
+
+- `engines.dsh` 从 `>=0.2.2-rc.1 <0.2.3-0` 放宽到 `>=0.2.2-rc.1 <0.4.0-0`，避免 DSH 0.3 在启动预检时整行禁用本插件。
+- 四处宿主契约仍在、签名未变：`ctx.webServer.register({ kind: 'prefix', path, handler })`（0.3 默认准入策略为 `required`，本插件只接受本机请求，语义一致）、`ctx.sessions.get/list`、`ctx.sessionTitle.get`、`ctx.timer.interval`。
+- 三个网页 slot 仍在：`sidebar.panellist`、`main`、`conversation.chat.assistant-actions`。
+- 代码零改动；`node --check` 三个文件干净，`selftest.mjs` 68/68、`clienttest.mjs` 全过。
+- 提醒：DSH 0.3.0-rc.2 下需完整重启 DSH 后加载新版；重启后 `GET /dsh-sovits-bridge/state` 应为 200。
+
 ## 0.1.2 — 2026-12-07
 
 跟着 DSH 0.2.2-rc.5 复检了一轮，**代码零改动**，只把元数据和文档补齐。
